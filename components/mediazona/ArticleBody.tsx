@@ -71,10 +71,16 @@ export function ArticleBody({ blocks, slug }: { blocks: ArticleBlock[]; slug: st
               <Tag key={i} className="mb-6 space-y-2">
                 {b.items.map((item, j) => (
                   <li key={j} className="flex gap-3">
-                    <span
-                      className="mt-[0.7em] h-1.5 w-1.5 shrink-0 rounded-full bg-brand"
-                      aria-hidden="true"
-                    />
+                    {b.ordered ? (
+                      <span className="w-6 shrink-0 font-bold text-brand-deep" aria-hidden="true">
+                        {j + 1}.
+                      </span>
+                    ) : (
+                      <span
+                        className="mt-[0.7em] h-1.5 w-1.5 shrink-0 rounded-full bg-brand"
+                        aria-hidden="true"
+                      />
+                    )}
                     <span>{item}</span>
                   </li>
                 ))}

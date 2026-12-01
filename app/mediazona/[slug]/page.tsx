@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -9,7 +10,6 @@ import { ArticleCard } from "@/components/mediazona/ArticleCard";
 import { NewsletterForm } from "@/components/mediazona/NewsletterForm";
 import { BackLink } from "@/components/mediazona/BackLink";
 import {
-  articles,
   formatDate,
   getArticle,
   getArticles,
@@ -19,11 +19,12 @@ import {
 } from "@/data/mediazona";
 import { siteConfig, specializations } from "@/data/content";
 import { getSectionImages } from "@/lib/getSectionImages";
+import { IMAGE_BLUR_DATA_URL } from "@/lib/utils";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return articles.map((a) => ({ slug: a.slug }));
+  return getArticles().map((a) => ({ slug: a.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: article.title,
     description: article.description,
     alternates: { canonical: url },
-    robots: article.status === "koncept" ? { index: false, follow: true } : undefined,
+    robots: article.status !== "publikovano" ? { index: false, follow: true } : undefined,
     openGraph: {
       title: article.title,
       description: article.description,
@@ -115,7 +116,7 @@ export default async function ArticlePage({ params }: Props) {
       name: v.title,
       description: article.description,
       thumbnailUrl: `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`,
-      uploadDate: article.published,
+      uploadDate: v.uploadDate ?? article.published,
       embedUrl: `https://www.youtube-nocookie.com/embed/${v.youtubeId}`,
     });
   }
@@ -147,8 +148,23 @@ export default async function ArticlePage({ params }: Props) {
             {article.title}
           </h1>
 
+          {article.cover && (
+            <div className="relative mb-8 aspect-[1200/630] w-full overflow-hidden bg-paper-dim">
+              <Image
+                src={article.cover.src}
+                alt={article.cover.alt}
+                fill
+                priority
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 760px"
+                placeholder="blur"
+                blurDataURL={IMAGE_BLUR_DATA_URL}
+              />
+            </div>
+          )}
+
           {/* Answer-first: the self-contained paragraph search engines and
-              AI assistants quote. Keep it the first content after the H1. */}
+              AI assistants quote. Keep it the first text after the H1. */}
           <div className="mb-8 border-l-2 border-brand bg-paper-dim px-6 py-5">
             <p className="mb-2 font-label-md text-label-md uppercase tracking-wider text-brand-deep">Krátká odpověď</p>
             <p className="text-lg leading-relaxed text-ink" style={{ textWrap: "pretty" }}>

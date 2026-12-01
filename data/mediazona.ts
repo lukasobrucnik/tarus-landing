@@ -33,7 +33,8 @@ export type ArticleBlock =
   | { type: "image"; src: string; alt: string; caption?: string }
   // youtubeId = ID z odkazu youtube.com/watch?v=XXXX. Bez ID se zobrazí
   // rámeček "video připravujeme" (užitečné u konceptů).
-  | { type: "video"; youtubeId?: string; title: string; duration?: string }
+  // uploadDate = datum nahrání videa na YouTube (do VideoObject schema).
+  | { type: "video"; youtubeId?: string; title: string; duration?: string; uploadDate?: string }
   | { type: "tip"; title?: string; text: string }
   | { type: "products"; title?: string; items: ProductRef[] }
   | {
@@ -75,8 +76,11 @@ export type Article = {
   specializationId?: string;
   body: ArticleBlock[];
   faq?: { q: string; a: string }[];
-  // "koncept" = ukázka/rozpracováno: noindex, mimo sitemap, s upozorněním.
-  status: "publikovano" | "koncept";
+  // "koncept" = rozpracováno: noindex, mimo sitemap, s upozorněním.
+  // "pripraveno" = hotovo a čeká na schválení: vypadá jako finální článek, ale
+  //   jen v náhledu. Na produkci se nezobrazí.
+  // Publikace = změnit na "publikovano" a nastavit `published` na skutečný den.
+  status: "publikovano" | "pripraveno" | "koncept";
 };
 
 export const mediazonaConfig = {
@@ -98,33 +102,51 @@ export const articles: Article[] = [
     kind: "recenze",
     title: "Parozábrana, parobrzda, nebo difuzní fólie? Jak vybrat správnou membránu",
     description:
-      "Rozdíl mezi parozábranou, parobrzdou a difuzní fólií, kam která patří ve skladbě dřevostavby a jak vybrat konkrétní membránu.",
+      "Rozdíl mezi parozábranou, parobrzdou a difuzní fólií: hodnoty Sd, místo ve skladbě a srovnání konkrétních membrán TARUS.",
     answer:
-      "Parozábrana a parobrzda patří na vnitřní (teplou) stranu tepelné izolace a brání vlhkosti z interiéru dostat se do konstrukce. Parozábrana páru téměř nepropustí, parobrzda ji propustí řízeně a umožní konstrukci vysychat dovnitř. Difuzní fólie patří na vnější stranu izolace: chrání před větrem a vodou a zároveň pouští vlhkost ven.",
+      "Parozábrana a parobrzda patří na teplou stranu tepelné izolace a omezují pronikání vodní páry z interiéru. Parozábrana páru téměř nepustí (TARUS BLUE 200 má Sd nad 140 m), parobrzda ji pouští řízeně (TARUS Vapor White 5 má Sd od 4,5 m) a používá se v difuzně otevřených skladbách. Difuzní fólie patří na vnější stranu, chrání izolaci před vodou a větrem a páru propouští (TARUS 150 2SK má Sd 0,02 m).",
     author: robert,
-    published: "2026-11-12",
+    published: "2026-12-01",
+    cover: {
+      src: "/images/mediazona/membrany-cover.jpg",
+      alt: "Střecha s difuzní fólií TARUS 150 2SK, kontralatěmi a latěmi před pokládkou krytiny",
+    },
     body: [
       { type: "h2", id: "kam-patri", text: "Kam která membrána patří ve skladbě?" },
       {
         type: "p",
-        text: "Zjednodušené pravidlo pro dřevostavby i šikmé střechy: zevnitř těsně, zvenku otevřeně. Membrána na vnitřní straně má zastavit vodní páru z interiéru dřív, než v izolaci zkondenzuje. Membrána na vnější straně má konstrukci chránit, ale páru, která se do ní přece jen dostane, pustit ven.",
+        text: "U dřevostaveb a šikmých střech platí, že zevnitř má být konstrukce těsná a zvenku difuzně otevřená. Vnitřní membrána brzdí páru dřív, než v izolaci zkondenzuje. Vnější membrána chrání izolaci před vodou a větrem a vlhkost, která se do konstrukce přesto dostane, pustí ven.",
+      },
+      {
+        type: "p",
+        text: "Schopnost brzdit páru udává hodnota Sd v metrech. Říká, jak silné vrstvě vzduchu membrána svým odporem odpovídá. Čím vyšší Sd, tím méně páry projde.",
       },
       {
         type: "table",
-        caption: "Rychlé srovnání typů membrán",
-        head: ["Typ", "Umístění", "Propustnost pro páru", "Typické použití"],
+        caption: "Membrány ve srovnání (hodnoty z technických listů)",
+        head: ["Membrána", "Typ", "Sd", "Umístění"],
         rows: [
-          ["Parozábrana", "Vnitřní strana izolace", "Velmi nízká", "Standardní skladby, kde konstrukce vysychá ven"],
-          ["Parobrzda", "Vnitřní strana izolace", "Nízká až řízená", "Rekonstrukce, skladby s omezeným vysycháním ven"],
-          ["Difuzní fólie", "Vnější strana izolace", "Vysoká", "Pojistná hydroizolace střechy, ochrana stěn"],
-          ["Fasádní fólie", "Za provětrávanou fasádou", "Vysoká, UV stabilní", "Fasády s otevřenými spárami"],
+          ["TARUS BLUE 200", "Parozábrana", "nad 140 m", "Vnitřní strana izolace"],
+          ["TARUS NANO 120", "Parozábrana", "nad 100 m", "Vnitřní strana izolace"],
+          ["TARUS Vapor White 5", "Parobrzda", "od 4,5 m", "Vnitřní strana izolace"],
+          ["TARUS 150 2SK", "Difuzní fólie", "0,02 m", "Pod střešní krytinou, fasáda bez spár"],
+          ["TARUS FASSADE PLUS 2SK", "Fasádní fólie", "0,04 m", "Větraná fasáda s otevřenými spárami"],
         ],
       },
-      { type: "video", title: "Robert ukazuje rozdíl mezi membránami na vzorcích", duration: "3 min" },
       { type: "h2", id: "parozabrana-nebo-parobrzda", text: "Parozábrana, nebo parobrzda?" },
       {
         type: "p",
-        text: "U nové dřevostavby s difuzně otevřenou vnější skladbou obvykle stačí klasická parozábrana. Parobrzdu volte tam, kde konstrukce nemůže dobře vysychat ven — typicky při rekonstrukci podkroví, kde zůstává původní střešní krytina nebo bednění. O výsledku ale rozhoduje celá skladba, ne jedna fólie: pokud si nejste jisti, pošlete nám skladbu a doporučíme konkrétní řešení.",
+        text: "Rozhoduje celá skladba. Parozábrana patří do difuzně uzavřených skladeb, kde má páře v prostupu do izolace zabránit. Parobrzda patří do difuzně otevřených skladeb, kde se počítá s tím, že malé množství páry konstrukcí projde a odvětrá se ven.",
+      },
+      {
+        type: "p",
+        text: "Pozor u rekonstrukcí, kde na vnější straně zůstává málo propustná vrstva, například stará lepenka na bednění. Pára by se za ní mohla hromadit. Takovou skladbu nechte předem posoudit projektantem.",
+      },
+      {
+        type: "image",
+        src: "/images/mediazona/parozabrana-interier.jpg",
+        alt: "Interiér dřevostavby s parozábranou na stěnách a stropě",
+        caption: "Parozábrana tvoří souvislou vrstvu na stěnách i na stropě. Příčky se staví až před ni.",
       },
       {
         type: "products",
@@ -133,290 +155,584 @@ export const articles: Article[] = [
           {
             name: "Parozábrana TARUS BLUE 200 – 50 × 3,0 m, 150 m²",
             url: "https://eshop.tarus.cz/parozabrana-tarus-blue-200-50-x-3-0-m-150m2-1500-1500",
-            note: "Parozábrana vlastní značky TARUS pro standardní skladby.",
+            image: "https://eshop.tarus.cz/uploads/variant/43/pic/452db3000.jpg",
+            note: "Tloušťka 0,2 mm, 188 g/m². Lze ji pokládat oběma stranami.",
           },
           {
-            name: "Parozábrana TARUS NANO – 50 × 3,0 m, 150 m²",
+            name: "Parozábrana TARUS NANO 120 – 50 × 3,0 m, 150 m²",
             url: "https://eshop.tarus.cz/parozabrana-tarus-nano-50-x-3-0-m-150m2-1500-1500",
             image: "https://eshop.tarus.cz/uploads/variant/3019/pic/nano-1.jpg",
+            note: "Lehčí varianta: tloušťka 0,12 mm, 115 g/m².",
           },
           {
             name: "Parobrzda TARUS Vapor White 5, 75 m²",
             url: "https://eshop.tarus.cz/parobrzda-tarus-vapor-white-5-75m2",
-            note: "Pro skladby, které potřebují vysychat dovnitř.",
+            image: "https://eshop.tarus.cz/uploads/variant/442/pic/333111.jpg",
+            note: "Pro difuzně otevřené skladby. Potisk směřuje k tomu, kdo ji montuje.",
           },
         ],
       },
-      { type: "h2", id: "difuzni-folie", text: "Jakou difuzní fólii na střechu a na fasádu?" },
+      { type: "h2", id: "jak-lepit-spoje", text: "Jak lepit spoje parozábrany?" },
       {
-        type: "p",
-        text: "Pod střešní krytinu patří difuzní fólie jako pojistná hydroizolace. Za provětrávanou fasádu s otevřenými spárami volte fasádní fólii, která je určená pro dlouhodobé vystavení UV záření — běžná střešní difuzní fólie by za otevřenou fasádou časem degradovala.",
+        type: "list",
+        ordered: true,
+        items: [
+          "Na stěnách pokládejte fólii rovnoběžně s podlahou. Vznikne méně spojů.",
+          "Každý spoj a prostup přelepte systémovou páskou, u BLUE 200 a Vapor White 5 páskou TARUS TAPE TOP.",
+          "U podlahy a na štítových stěnách fólii přilepte lepidlem na parozábrany.",
+          "U oken vytáhněte fólii až na venkovní stranu ostění.",
+          "Profily instalační mezery podlepte těsnicí páskou TARUS TAPE ROOF.",
+        ],
       },
       {
-        type: "tip",
-        title: "Nejčastější chyba z praxe",
-        text: "Membrána je jen tak dobrá jako její spoje. Přesahy, napojení na okna a prostupy lepte systémovou páskou a tmelem určeným pro danou fólii. Netěsný spoj parozábrany způsobí víc škody než horší fólie položená pečlivě.",
+        type: "video",
+        youtubeId: "nU-5KWXMChg",
+        title: "TARUS TAPE TOP: lepicí páska na parozábrany a parobrzdy",
+        duration: "0:29",
+        uploadDate: "2026-11-20T08:21:31-08:00",
+      },
+      {
+        type: "image",
+        src: "/images/mediazona/lepeni-parozabrany.jpg",
+        alt: "Lepení spoje parozábrany na stropě systémovou páskou TARUS",
+        caption: "Pásku po nalepení celou plochou přitlačte. Podklad musí být suchý a čistý.",
+      },
+      {
+        type: "products",
+        title: "Na spoje a napojení",
+        items: [
+          {
+            name: "TARUS TAPE TOP 60 mm × 25 m",
+            url: "https://eshop.tarus.cz/tarus-tape-top-60-mm-x-25-m-10-ks-v-baleni",
+            image:
+              "https://eshop.tarus.cz/uploads/variant/3863/pic/gemini-generated-image-bsw1adbsw1adbsw1.jpeg",
+            note: "Na spoje parozábran, parobrzd i OSB desek, uvnitř i venku.",
+          },
+          {
+            name: "TARUS lepidlo na parozábrany 310 ml",
+            url: "https://eshop.tarus.cz/tarus-lepidlo-na-parozabrany-310-ml",
+            image: "https://eshop.tarus.cz/uploads/variant/1816/pic/lepidlo-na-parozabrany-2.jpg",
+            note: "Na napojení fólie na omítku, beton, dřevo a OSB. Zpracování od −10 °C.",
+          },
+        ],
+      },
+      { type: "h2", id: "difuzni-folie", text: "Jakou difuzní fólii na střechu a jakou na fasádu?" },
+      {
+        type: "p",
+        text: "Na střechu patří difuzní fólie jako doplňková hydroizolační vrstva. TARUS 150 2SK se pokládá od okapu nahoru s přesahem asi 10 cm a hodí se od sklonu 17°. Krytinou ji zakryjte co nejdřív, nejpozději do 3 týdnů. Není to náhradní střecha.",
+      },
+      {
+        type: "p",
+        text: "Na fasádě rozhodují spáry v obkladu. Za obklad bez mezer stačí TARUS 150 2SK. Za obklad s otevřenými spárami volte UV stabilní fasádní fólii. TARUS FASSADE PLUS 2SK snese vodorovné spáry do 30 mm (nejvýš 30 % plochy) a svislé do 20 mm (nejvýš 20 % plochy).",
+      },
+      {
+        type: "image",
+        src: "/images/mediazona/difuzni-folie-stena.jpg",
+        alt: "Stěna dřevostavby s fólií TARUS 150 2SK a svislými latěmi",
+        caption: "TARUS 150 2SK na stěně. Potisk směřuje do exteriéru a horní pás překrývá spodní.",
       },
       {
         type: "products",
         title: "Membrány na vnější stranu",
         items: [
           {
-            name: "MDM VENTIA N COBALT PLUS difuzní fólie, 75 m²",
-            url: "https://eshop.tarus.cz/mdm-r-ventia-n-cobalt-plus-difuzni-folie-1-5-x-50-m-75m2-v-roli",
-          },
-          {
             name: "TARUS 150 2 SK difuzní fólie, 75 m²",
             url: "https://eshop.tarus.cz/tarus-150-2-sk-difuzni-folie-1-5-x-50-m-75m2-v-roli",
-            note: "Se dvěma samolepicími pásy pro rychlé a těsné přesahy.",
+            image: "https://eshop.tarus.cz/uploads/variant/42/pic/2skpasky.jpg",
+            note: "Dva samolepicí pásy, třídy těsnosti DHV 3 až 6.",
+          },
+          {
+            name: "MDM VENTIA N COBALT PLUS difuzní fólie, 75 m²",
+            url: "https://eshop.tarus.cz/mdm-r-ventia-n-cobalt-plus-difuzni-folie-1-5-x-50-m-75m2-v-roli",
+            image: "https://eshop.tarus.cz/uploads/variant/12209/pic/53.jpg",
+            note: "Třívrstvá, asi 170 g/m², vhodná i na plné bednění.",
           },
           {
             name: "Fasádní fólie TARUS FASSADE PLUS 2 SK, 75 m²",
             url: "https://eshop.tarus.cz/fasadni-folie-tarus-fassade-plus-2-sk-1-5-x-50-m-75m2-v-roli",
-            note: "Pro provětrávané fasády s otevřenými spárami.",
+            image: "https://eshop.tarus.cz/uploads/variant/12187/pic/4169212151791aff.jpg",
+            note: "Pro fasády s otevřenými spárami. Dočasně zakryje stavbu až na 12 týdnů.",
           },
         ],
       },
     ],
     faq: [
       {
-        q: "Může se parozábrana dát z vnější strany izolace?",
-        a: "Ne. Parozábrana na vnější straně by zachytila vlhkost uvnitř konstrukce a izolace by navlhala. Na vnější stranu patří difuzně otevřená fólie.",
+        q: "Může být parozábrana na vnější straně izolace?",
+        a: "Ne. Zachytila by vlhkost uvnitř konstrukce. Parotěsná vrstva patří vždy na teplou stranu izolace. U nadkrokevní izolace proto leží na bednění nad krokvemi, ale stále pod izolací.",
       },
       {
-        q: "Potřebuje parozábrana instalační mezeru?",
-        a: "Doporučujeme ji. Instalační předstěna před parozábranou chrání fólii před proražením při vedení elektroinstalace a montáži.",
+        q: "Záleží na tom, kterou stranou parozábranu položím?",
+        a: "U TARUS BLUE 200 a NANO 120 ne, fungují oboustranně. U parobrzdy TARUS Vapor White 5 musí potisk směřovat k tomu, kdo ji montuje.",
       },
       {
-        q: "Čím lepit spoje parozábrany?",
-        a: "Systémovou páskou určenou pro daný typ fólie a napojení na zdivo nebo okna řešit tmelem či páskou k tomu určenou. Běžná lepicí páska časem ztratí přilnavost.",
+        q: "Od jakého sklonu střechy lze použít TARUS 150 2SK?",
+        a: "Od 17°. Při sklonu menším než 22° a třídě těsnosti DHV 4 a 3 výrobce doporučuje pásy navzájem slepit.",
       },
     ],
-    status: "koncept",
+    status: "pripraveno",
   },
   {
     slug: "skryte-uchyceni-terasy-klipy-nebo-vruty",
     kind: "navod",
-    title: "Skryté uchycení terasových prken: klipy, nebo vruty z boku?",
+    title: "Skryté uchycení terasových prken: klipy, nebo vruty shora?",
     description:
-      "Kdy na terasu použít skryté klipy a kdy klasické terasové vruty. Výhody, nevýhody a doporučené systémy pro dřevěná prkna.",
+      "Kdy na terasu použít skryté klipy a kdy terasové vruty. Rozměry prken, spotřeba na m² a montáž systémů HECO Clipper a GleitFix.",
     answer:
-      "Skryté klipy dávají terasu bez viditelných hlav vrutů a prkna se dají později vyměnit, ale vyžadují prkna s drážkou nebo systém pro daný profil. Terasové vruty shora jsou nejrychlejší a nejlevnější montáž, hlavy ale zůstanou vidět. Pro hladký vzhled a dlouhou životnost volte nerezový skrytý systém.",
+      "Skryté klipy se šroubují zespodu prkna, takže na terase nejsou vidět hlavy vrutů. HECO Clipper i SIHGA GleitFix fungují na prknech bez drážky, jen musí sedět šířka a tloušťka prkna. Terasové vruty shora jsou jednodušší a hodí se i na prkna mimo rozsah klipů, hlavy ale zůstanou vidět.",
     author: robert,
-    published: "2026-11-10",
+    published: "2026-12-01",
     specializationId: "terasove-systemy",
+    cover: {
+      src: "/images/mediazona/terasa-cover.jpg",
+      alt: "Balení HECO Clipper, skryté klipy a nerezové vruty na terasových prknech",
+    },
     body: [
+      { type: "h2", id: "srovnani", text: "Čím se systémy liší?" },
+      {
+        type: "table",
+        caption: "Skryté klipy a vruty ve srovnání",
+        head: ["", "HECO Clipper", "SIHGA GleitFix GF CS", "Terasový vrut A2"],
+        rows: [
+          ["Šířka prkna", "120–150 mm", "90–150 mm", "Bez omezení klipem"],
+          ["Tloušťka prkna", "20–24 mm", "19–40 mm podle varianty", "Podle délky vrutu"],
+          ["Spára", "5 mm, dána klipem", "Volitelná", "Volitelná"],
+          ["Spotřeba", "Asi 15 klipů na m²", "150 ks na 10 m²", "Podle rozteče roštu"],
+          ["Nerez", "A2", "A4", "A2"],
+          ["Viditelné hlavy", "Ne", "Ne", "Ano"],
+        ],
+      },
       { type: "h2", id: "kdy-klipy", text: "Kdy se vyplatí skryté klipy?" },
       {
         type: "list",
         items: [
-          "Chcete čistý povrch bez hlav vrutů — na terase se chodí naboso.",
-          "Počítáte s výměnou jednotlivých prken bez rozebírání celé terasy.",
-          "Prkna mají boční drážku, nebo použijete systém určený pro vaši tloušťku prkna.",
+          "Chcete povrch bez hlav vrutů, například u bazénu nebo na terase, kde se chodí naboso.",
+          "Rozměr prkna spadá do rozsahu klipu.",
+          "Chcete, aby prkno neleželo přímo na roštu. GleitFix ho drží 8 mm nad ním a dřevo pod prknem může vysychat.",
         ],
       },
-      { type: "video", title: "Montáž skrytého systému na terasový rošt", duration: "4 min" },
+      {
+        type: "image",
+        src: "/images/mediazona/gleitfix-schema.jpg",
+        alt: "Schéma skrytého uchycení GleitFix pod terasovými prkny",
+        caption: "GleitFix se třemi vruty přišroubuje zespodu prkna a zasune se pod předchozí řadu.",
+      },
+      { type: "h2", id: "jak-na-montaz", text: "Jak se montuje GleitFix?" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Rošt rozložte s osovou roztečí 350 mm, jak ukazuje návod výrobce.",
+          "První prkno upevněte koncovými prvky GleitFix AE.",
+          "Na spodní stranu dalšího prkna přišroubujte GleitFix třemi vruty.",
+          "Prkno otočte, zasuňte pod předchozí řadu a vpředu přišroubujte k roštu.",
+          "Nechte spáru alespoň 7 mm (6 % šířky prkna) a odstup od stěny alespoň 15 mm.",
+          "Poslední prkno opět upevněte prvky GleitFix AE.",
+        ],
+      },
+      {
+        type: "video",
+        youtubeId: "cUUaZBcS5Eo",
+        title: "Montáž GleitFix GF a AE (video Georg Gunreben, německy)",
+        duration: "2:30",
+        uploadDate: "2023-02-05T23:02:40-08:00",
+      },
+      {
+        type: "video",
+        youtubeId: "3EZmak41R1A",
+        title: "Montáž terasy s HECO Clipper (video bauXpertTV, německy)",
+        duration: "2:25",
+        uploadDate: "2016-02-03T23:35:58-08:00",
+      },
       { type: "h2", id: "kdy-vruty", text: "Kdy stačí terasové vruty?" },
       {
         type: "p",
-        text: "Pro rychlou a cenově dostupnou montáž, u prken bez drážky nebo tam, kde viditelné hlavy nevadí. Používejte nerezové terasové vruty — pozinkované vruty v kontaktu s exotickým dřevem nebo modřínem zanechávají tmavé skvrny.",
+        text: "Když viditelné hlavy nevadí nebo prkno nespadá do rozsahu klipů. Volte nerez. Pozinkované vruty v kontaktu s tříslovinami v modřínu a exotických dřevinách zanechávají kolem hlavy tmavé skvrny.",
       },
       {
         type: "tip",
-        text: "Ať zvolíte cokoli, nechte mezi prkny spáru pro odvod vody a pohyb dřeva a dodržte minimální vzdálenost roštu od podkladu kvůli odvětrání.",
+        title: "Jak zvolit délku vrutu",
+        text: "U nerezového terasového vrutu 5 mm je minimum 4násobek průměru v roštu, tedy 20 mm. Podle dřeva se má dosáhnout až 8násobku, tedy 40 mm. K prknu 24 mm tak vychází vrut 5 × 70 mm.",
       },
       {
         type: "products",
         title: "Doporučené systémy",
         items: [
           {
-            name: "HECO clipper set – 50 ks + 250 nerezových vrutů A2",
+            name: "HECO Clipper set – 50 klipů + 250 nerezových vrutů A2",
             url: "https://eshop.tarus.cz/62052-heco-clipper-set-50-ks-v-baleni-250-nerezovych-vrutu-a2",
+            image: "https://eshop.tarus.cz/uploads/variant/2449/pic/zh-heco-clipperset-001.jpg",
+            note: "Pro prkna bez drážky, šířka 120–150 mm. Balení vystačí asi na 3 m².",
           },
           {
-            name: "GleitFix GF 12 CS – pro prkna 24–29 mm",
+            name: "GleitFix GF CS – pro prkna 24–29 mm, 150 ks",
             url: "https://eshop.tarus.cz/gleitfix-r-gf-12-cs-150-ks-v-baleni-tloustka-prkna-24-29mm-34549",
+            image: "https://eshop.tarus.cz/uploads/variant/4294/pic/ha00020-800x800.png",
+            note: "Včetně nerezových vrutů A4. Balení vystačí na 10 m².",
           },
           {
-            name: "Terasové a fasádní systémy — celá kategorie",
-            url: "https://eshop.tarus.cz/katalog/terasove-a-fasadni-systemy/19",
+            name: "GleitFix GF 17 CS – pro prkna 19–23 mm, 150 ks",
+            url: "https://eshop.tarus.cz/gleitfix-r-gf-17-cs-150-ks-v-baleni-tloustka-prkna-19-23mm-34519",
+            image: "https://eshop.tarus.cz/uploads/variant/4289/pic/ha00020-800x800.png",
+            note: "Pro tenčí prkna, na dřevěný i hliníkový rošt.",
+          },
+          {
+            name: "Terasový vrut nerez A2 5 × 70 mm, 200 ks",
+            url: "https://eshop.tarus.cz/terasovy-vrut-nerez-a2-cast-zavit-zapustna-hl-5-x-70-mm-tx-25-200-ks-v-baleni",
+            image: "https://eshop.tarus.cz/uploads/variant/1895/pic/mar.png",
+            note: "Malá zápustná hlava, vhodný i do exotických dřevin.",
           },
         ],
       },
     ],
     faq: [
       {
-        q: "Jsou skryté klipy dost pevné?",
-        a: "Ano, pokud použijete systém určený pro danou tloušťku a šířku prkna a dodržíte rozteč roštu podle výrobce.",
+        q: "Musí mít prkna pro skryté klipy drážku?",
+        a: "U HECO Clipper ani GleitFix ne. Oba se šroubují zespodu prkna. Drážku vyžadují jiné typy klipů, které se zasouvají z boku.",
+      },
+      {
+        q: "Dá se jedno prkno později vyměnit?",
+        a: "U GleitFixu výrobce uvádí, že při spáře 8 mm ano. HECO Clipper lze rozebrat bez poškození prken.",
       },
       {
         q: "Jaké vruty na modřínovou terasu?",
-        a: "Nerezové terasové vruty. Pozinkované vruty v reakci s tříslovinami v modřínu vytvářejí tmavé skvrny kolem hlavy.",
+        a: "Nerezové. Pozinkované vruty reagují s tříslovinami v modřínu a kolem hlavy vznikají tmavé skvrny.",
       },
     ],
-    status: "koncept",
-  },
-  {
-    slug: "spoustime-mediazonu",
-    kind: "novinka",
-    title: "Spouštíme Mediazónu: rady z praxe, návody a novinky na jednom místě",
-    description:
-      "Nová sekce webu TARUS: porovnání materiálů, návody na montáž, recenze produktů a novinky z firmy. Krátce, s videem a odkazem na produkt.",
-    answer:
-      "Mediazóna je nová sekce webu TARUS. Najdete v ní porovnání materiálů, návody na montáž, recenze produktů a novinky z firmy. Články píšeme z otázek, které nám zákazníci denně kladou na prodejně a na stavbách.",
-    author: robert,
-    published: "2026-11-15",
-    body: [
-      { type: "h2", id: "co-najdete", text: "Co v Mediazóně najdete?" },
-      {
-        type: "list",
-        items: [
-          "Návody: jak materiál správně namontovat, aby vydržel a prošel kontrolou.",
-          "Recenze a porovnání: čím se liší podobné produkty a kdy se vyplatí který.",
-          "Novinky: nové produkty skladem, akce a novinky z TARUS.",
-        ],
-      },
-      {
-        type: "p",
-        text: "Každý článek začíná krátkou odpovědí, takže víte, na čem jste, i když nemáte čas číst celý text. U doporučených produktů najdete odkaz přímo do e-shopu.",
-      },
-      { type: "h2", id: "dotaz", text: "Máte téma, které bychom měli rozebrat?" },
-      {
-        type: "p",
-        text: "Napište nám. Z nejčastějších dotazů děláme další články a videa.",
-      },
-    ],
-    status: "koncept",
-  },
-  {
-    slug: "centralni-sklad-olomouc-expedice-24-hodin",
-    kind: "novinka",
-    title: "Centrální sklad v Olomouci: jak zvládáme expedici do 24 hodin",
-    description:
-      "Jak funguje centrální sklad TARUS v Olomouci a proč dodáváme kompletní objednávky na stavbu do 24 hodin.",
-    answer:
-      "Materiál pro dřevostavby a šikmé střechy držíme skladem v centrálním skladu v Olomouci. Objednávku připravíme jako jednu kompletní zásilku a na stavbu ji doručíme do 24 hodin, takže stavba nečeká na dodávky od více dodavatelů.",
-    author: robert,
-    published: "2026-11-05",
-    body: [
-      { type: "h2", id: "proc-jeden-sklad", text: "Proč jeden centrální sklad?" },
-      {
-        type: "p",
-        text: "Když materiál leží na jednom místě, dá se objednávka vychystat najednou a odjet jako jedna zásilka. Pro realizační firmu to znamená jedno převzetí na stavbě místo několika dodávek v různých dnech.",
-      },
-      { type: "video", title: "Prohlídka centrálního skladu TARUS", duration: "2 min" },
-      {
-        type: "tip",
-        title: "Jak objednat, aby to dorazilo včas",
-        text: "Pošlete objednávku co nejdřív a uveďte přesnou adresu stavby, kontakt na přebírajícího a omezení příjezdu (šířka cesty, nosnost, čas). Ušetří to telefonování a zdržení.",
-      },
-    ],
-    status: "koncept",
+    status: "pripraveno",
   },
   {
     slug: "kotevni-patka-sloupu-jak-ukotvit",
     kind: "navod",
     title: "Jak ukotvit dřevěný sloup: kotevní patka krok za krokem",
     description:
-      "Jak vybrat kotevní patku pro dřevěný sloup pergoly nebo přístřešku a jak ji správně osadit, aby sloup nehnil.",
+      "Jak vybrat a osadit kotevní patku pro dřevěný sloup pergoly: patka do betonu nebo stavitelná na hotový základ, rozměry a spojovací materiál.",
     answer:
-      "Dřevěný sloup nikdy nebetonujte přímo do země. Použijte pozinkovanou kotevní patku, která drží sloup nad terénem, aby voda odtékala a dřevo mohlo vysychat. Velikost patky vybírejte podle průřezu sloupu a kotvení podle podkladu.",
+      "Dřevěný sloup nebetonujte přímo do země, pata by zůstala vlhká a začala hnít. Do čerstvého betonu použijte patku s tyčí (BOVA 14-02), na hotový základ výškově stavitelnou patku (BOVA 14-01). Obě jsou určené pro tlačené sloupy, takže pergola potřebuje ještě zavětrování, například vzpěry.",
     author: robert,
-    published: "2026-10-28",
+    published: "2026-12-01",
     specializationId: "tesarske-kovani",
+    cover: {
+      src: "/images/mediazona/patka-cover.jpg",
+      alt: "Kotevní patka BOVA 14-02 zabetonovaná v základu a stavitelná patka BOVA 14-01 na základu",
+    },
     body: [
       { type: "h2", id: "proc-patka", text: "Proč sloup nekotvit přímo do betonu?" },
       {
         type: "p",
-        text: "Pata sloupu zalitá v betonu nebo zapuštěná v zemi zůstává trvale vlhká a během pár let začne hnít. Kotevní patka drží dřevo nad podkladem, takže spodní hrana sloupu oschne po každém dešti.",
+        text: "Pata sloupu v betonu nebo v zemi nemá kam vyschnout a dřevo v trvalém vlhku hnije. Patka oddělí dřevo od země a po dešti může oschnout.",
       },
-      { type: "h2", id: "postup", text: "Jak patku osadit?" },
+      { type: "h2", id: "ktera-patka", text: "Kterou patku vybrat?" },
+      {
+        type: "table",
+        caption: "Dvě patky BOVA ve srovnání",
+        head: ["", "BV/P 14-02 (tvar U)", "BV/P 14-01 (stavitelná)"],
+        rows: [
+          ["Uchycení k podkladu", "Zabetonováním tyče", "Šrouby nebo hmoždinkami 10 mm"],
+          ["Kdy ji použít", "Základ se teprve betonuje", "Základ je hotový"],
+          ["Výškové nastavení", "Ne", "Ano, závitová tyč M24"],
+          ["Spoj se sloupem", "Hřebíky 4 mm, vruty, svorníky 12 mm", "Hřebíky 4 mm nebo vruty 10 mm"],
+          ["Materiál", "Ocel S235JR, pozink", "Ocel S235JR, pozink"],
+        ],
+      },
+      {
+        type: "p",
+        text: "U patky 14-02 první číslo označuje vnitřní šířku a druhé šířku bočnice. Patka 100 × 100 má vnitřní šířku 101 mm, takže do ní sloup 100 mm volně zapadne. Bočnice jsou vysoké 125 mm, tyč do betonu měří 250 mm a má průměr 16 nebo 20 mm podle rozměru.",
+      },
+      { type: "h2", id: "postup-14-02", text: "Jak osadit patku do betonu?" },
       {
         type: "list",
         ordered: true,
         items: [
-          "Vyberte patku podle průřezu sloupu (např. 100 × 100 mm).",
-          "Na betonový základ patku přikotvěte kotvou určenou pro beton, nebo ji zabetonujte podle typu patky.",
-          "Zkontrolujte svislost a výšku patek mezi sebou ještě před vložením sloupů.",
-          "Sloup přišroubujte do patky vruty nebo svorníky podle pokynů výrobce.",
+          "Vyměřte osy sloupů a natáhněte provázek, aby všechny patky byly v jedné linii.",
+          "Vybetonujte základ do nezámrzné hloubky podle projektu.",
+          "Do čerstvého betonu zasuňte tyč patky. Dno U nechte nad betonem, aby pod sloupem nestála voda. Odsazení ověřte v katalogu únosnosti výrobce.",
+          "Vodováhou zkontrolujte svislost bočnic a výšku patek mezi sebou a patky zajistěte, dokud beton neztuhne.",
+          "Po vytvrdnutí betonu vložte sloup a spojte ho hřebíky, vruty nebo svorníky podle katalogového listu.",
         ],
       },
       {
+        type: "image",
+        src: "/images/mediazona/patka-14-02.jpg",
+        alt: "Řez základem se zabetonovanou kotevní patkou BOVA 14-02",
+        caption: "BOVA 14-02: žebírková tyč je v betonu, sloup drží bočnice. Zdroj: BOVA.",
+      },
+      { type: "h2", id: "postup-14-01", text: "Jak osadit stavitelnou patku na hotový základ?" },
+      {
+        type: "p",
+        text: "Patku 14-01 přišroubujete k hotovému betonu a výšku srovnáte závitovou tyčí. Hodí se tam, kde základy nejsou ve stejné výšce. Osazení stejného typu patky ukazuje tesař z kanálu LHCH.",
+      },
+      {
+        type: "video",
+        youtubeId: "4okzSbmJs0w",
+        title: "Montáž stavitelné patky pilíře na sloupek pergoly (video LHCH)",
+        duration: "5:30",
+        uploadDate: "2020-06-28T15:31:23-07:00",
+      },
+      {
+        type: "image",
+        src: "/images/mediazona/patka-14-01.jpg",
+        alt: "Stavitelná patka pilíře BOVA 14-01 na betonovém základu",
+        caption: "BOVA 14-01: dřevo je nad základem a výška jde srovnat. Zdroj: BOVA.",
+      },
+      {
+        type: "tip",
+        title: "Patka sama pergolu neudrží",
+        text: "Obě patky jsou určené pro sloupy namáhané tlakem. Proti větru a bočnímu posunu musí konstrukci ztužit vzpěry, pásky nebo napojení na dům. U větších staveb nechte kotvení navrhnout statikem.",
+      },
+      {
         type: "products",
-        title: "Kotevní patky skladem",
+        title: "Kotevní patky a spojovací materiál",
         items: [
           {
-            name: "BOVA Patka kotevní BV/P 100 × 100 mm, tvar U",
-            url: "https://eshop.tarus.cz/bova-patka-kotevni-bv-p-100-x-100-mm-zn-tvar-u-14-02-100x100",
+            name: "BOVA Patka pilíře 14-01/200, stavitelná, M24",
+            url: "https://eshop.tarus.cz/bova-patka-pilire-200-mm-s-matici-svarenou-110-x-110-m24-14-01-200",
+            image: "https://eshop.tarus.cz/uploads/variant/2500/pic/14-01.webp",
+            note: "Na hotový základ, s výškovým nastavením.",
           },
           {
-            name: "BOVA Patka kotevní BV/P 120 × 100 mm, tvar U",
-            url: "https://eshop.tarus.cz/bova-patka-kotevni-bv-p-120-x-100-mm-zn-tvar-u-14-02-120x100",
+            name: "BOVA Patka kotevní 14-02, 100 × 100 mm, tvar U",
+            url: "https://eshop.tarus.cz/bova-patka-kotevni-bv-p-100-x-100-mm-zn-tvar-u-14-02-100x100",
+            image: "https://eshop.tarus.cz/uploads/variant/6522/pic/14-02a.webp",
+            note: "Do čerstvého betonu, tyč 16 mm.",
+          },
+          {
+            name: "BOVA Patka kotevní 14-02, 120 × 120 mm, tvar U",
+            url: "https://eshop.tarus.cz/bova-patka-kotevni-bv-p-120-x-120-mm-zn-tvar-u-14-02-120x120",
+            image: "https://eshop.tarus.cz/uploads/variant/12423/pic/14-02a.webp",
+            note: "Pro sloup 120 mm, tyč 20 mm.",
+          },
+          {
+            name: "Vrut Pan Head 5 × 50, TX 20, 250 ks",
+            url: "https://eshop.tarus.cz/vrut-do-tramovych-botek-pan-head-5-x-50-tx-20-250-ks-v-baleni",
+            image: "https://eshop.tarus.cz/uploads/variant/2450/pic/wklc.png",
+            note: "Plochá hlava do otvorů tesařského kování.",
           },
         ],
       },
     ],
     faq: [
       {
+        q: "Jakou patku na sloup 100 × 100 mm?",
+        a: "Do čerstvého betonu BOVA 14-02 v rozměru 100 × 100. Na hotový základ stavitelnou patku 14-01.",
+      },
+      {
+        q: "Lze patku 14-02 přišroubovat na hotový beton?",
+        a: "Ne, je určená k zabetonování. Na hotový základ zvolte patku 14-01, která se kotví šrouby nebo hmoždinkami.",
+      },
+      {
         q: "Jak vysoko nad terénem má být spodek sloupu?",
-        a: "Tak, aby na něj nestříkala voda z terénu a nestál v louži. Přesnou výšku volte podle typu patky a místa.",
+        a: "Tak, aby na něj nestříkala voda a nestál v louži. Přesnou výšku určuje typ patky a projekt.",
       },
     ],
-    status: "koncept",
+    status: "pripraveno",
   },
   {
     slug: "vruty-nebo-hrebiky-do-tesarskeho-kovani",
     kind: "recenze",
     title: "Vruty, nebo kotevní hřebíky do tesařského kování?",
     description:
-      "Čím připevnit úhelníky, trámové botky a spojovací desky: kotevní hřebíky, nebo vruty do tesařského kování? Rozdíly a kdy použít co.",
+      "Čím připevnit úhelníky, trámové botky a patky: kroužkové kotevní hřebíky 4 mm, nebo vruty Pan Head 5 mm? Rozdíly a kdy použít co.",
     answer:
-      "Do tesařského kování používejte jen spojovací prostředky, které pro daný spoj uvádí výrobce kování a statik. Kotevní hřebíky jsou rychlé a levné při větším množství, vruty do kování se snáz montují ručně a dají se povolit. Běžné vruty do dřeva ani stavební hřebíky do kování nepatří.",
+      "Použijte spojovací prostředek, který předepisuje výrobce kování nebo statik. Například úhelník BOVA 05-23 počítá s kroužkovými hřebíky 4 mm, vruty nebo svorníky. Hřebíky jsou levnější a ve velkém rychlejší, vruty se hodí do těsných míst a tam, kde se má spoj dát rozebrat.",
     author: robert,
-    published: "2026-10-20",
+    published: "2026-12-01",
     specializationId: "tesarske-kovani",
+    cover: {
+      src: "/images/mediazona/kovani-cover.jpg",
+      alt: "Vzorek skrytého tesařského spoje s vruty v dřevěném nosníku",
+    },
     body: [
+      { type: "h2", id: "srovnani", text: "V čem se hřebíky a vruty liší?" },
       {
         type: "table",
-        caption: "Kotevní hřebíky vs. vruty do kování",
-        head: ["", "Kotevní hřebíky", "Vruty do kování"],
+        caption: "Kotevní hřebíky a vruty do kování",
+        head: ["", "Kotevní hřebíky", "Vruty Pan Head"],
         rows: [
-          ["Montáž", "Rychlá, ideálně hřebíkovačkou", "Aku šroubovák, i v těsném místě"],
+          ["Průměr", "4,0 mm", "5,0 mm"],
+          ["Tvar", "Kroužkovaný dřík, hladká hlava", "Plochá hlava, TX 20"],
+          ["Montáž", "Kladivo nebo hřebíkovačka", "Aku šroubovák, i v těsném místě"],
           ["Demontáž", "Obtížná", "Snadná"],
           ["Cena za kus", "Nižší", "Vyšší"],
-          ["Vhodné pro", "Opakované spoje ve velkém", "Menší akce, opravy, těžko přístupná místa"],
+          ["Vhodné pro", "Opakované spoje ve velkém", "Menší akce, opravy, rozebíratelné spoje"],
         ],
+      },
+      { type: "h2", id: "kdy-hrebiky", text: "Kdy použít kotevní hřebíky?" },
+      {
+        type: "p",
+        text: "Když spojů děláte hodně. Kroužkovaný dřík drží v dřevě lépe než hladký hřebík. Na ruční práci se prodávají volně ložené, do hřebíkovačky páskované se sklonem 34°.",
+      },
+      {
+        type: "image",
+        src: "/images/mediazona/uhelnik-05-23.jpg",
+        alt: "Úhelník BOVA 05-23 ve spoji dvou trámů",
+        caption: "Úhelník BOVA 90 × 105 × 105 × 3 mm s prolisem. Zdroj: BOVA.",
+      },
+      { type: "h2", id: "kdy-vruty", text: "Kdy použít vruty?" },
+      {
+        type: "p",
+        text: "Když se s kladivem nedostanete ke spoji, když ho chcete později rozebrat nebo když vrut předepisuje projekt. Plochá hlava Pan Head dosedne na plech kování celou plochou.",
+      },
+      {
+        type: "image",
+        src: "/images/mediazona/uhelnik-krov.jpg",
+        alt: "Úhelník přišroubovaný na sloupku a vaznici krovu",
+        caption: "Úhelník ve spoji sloupku a vaznice.",
       },
       { type: "h2", id: "co-nepouzivat", text: "Co do kování nepatří?" },
       {
         type: "p",
-        text: "Obyčejné vruty do dřeva mají jiný průřez pod hlavou a nedosednou do otvorů kování tak, jak počítá statický výpočet. Spoj pak nemusí přenést zatížení, se kterým projekt počítá.",
+        text: "Běžné vruty do dřeva se zápustnou hlavou a hladké stavební hřebíky. Zápustná hlava na plech nedosedne a únosnosti v katalogu výrobce platí jen pro předepsaný spojovací materiál.",
+      },
+      {
+        type: "tip",
+        title: "Kolik otvorů obsadit",
+        text: "Počet hřebíků nebo vrutů určuje katalog únosnosti nebo statický výpočet. Najdete ho u výrobku v e-shopu mezi dokumenty.",
       },
       {
         type: "products",
         items: [
           {
-            name: "Tesařské kování a skryté spoje — celá kategorie",
-            url: "https://eshop.tarus.cz/katalog/tesarske-kovani-a-skryte-spoje/18",
+            name: "ANKER konvexní hřebík 4,0 × 40 mm, 5 kg",
+            url: "https://eshop.tarus.cz/anker-konvexni-hrebik-4-0-4-5-x-40mm-pz-5-kg-v-baleni",
+            image: "https://eshop.tarus.cz/uploads/variant/3273/pic/anker.png",
+            note: "Kroužkovaný, pozinkovaný, na ruční montáž.",
           },
           {
-            name: "Spojovací materiál — vruty do tesařského kování",
-            url: "https://eshop.tarus.cz/katalog/spojovaci-material/1",
+            name: "Hřebík TARUS ANKER 4 × 40 Zn, páskovaný 34°, 1 400 ks",
+            url: "https://eshop.tarus.cz/hrebik-tarus-anker-4-x-40-zn-1-400-ks-v-baleni-sklon-34-stupnu-paskovane",
+            image: "https://eshop.tarus.cz/uploads/variant/12603/pic/anker3.jpg",
+            note: "Do hřebíkovačky, hlava 8 mm.",
+          },
+          {
+            name: "Vrut Pan Head 5 × 40, TX 20, 250 ks",
+            url: "https://eshop.tarus.cz/vrut-do-tramovych-botek-pan-head-5-x-40-tx-20-250-ks-v-baleni",
+            image: "https://eshop.tarus.cz/uploads/variant/2451/pic/wklc.png",
+            note: "Pro úhelníky a trámové botky.",
+          },
+          {
+            name: "BOVA Úhelník 90 × 105 × 105 × 3 mm s prolisem, 05-23/V",
+            url: "https://eshop.tarus.cz/bova-uhelnik-90-x-105-x-105-x-3-mm-s-prolisem-05-23-v",
+            image: "https://eshop.tarus.cz/uploads/variant/1025/pic/05-23v.png",
+            note: "Pro spoje přenášející velké zatížení, ocel S280GD+Z275.",
           },
         ],
       },
     ],
-    status: "koncept",
+    faq: [
+      {
+        q: "Můžu v jednom kování kombinovat hřebíky a vruty?",
+        a: "Jen když to výrobce kování nebo statik výslovně připouští. Mají jinou tuhost a nemusí se na přenosu zatížení podílet stejně.",
+      },
+      {
+        q: "Stačí do úhelníku obyčejné vruty do dřeva?",
+        a: "Ne. Zápustná hlava v otvoru plechu správně nedosedne a únosnost z katalogu pro takový spoj neplatí.",
+      },
+    ],
+    status: "pripraveno",
+  },
+  {
+    slug: "centralni-sklad-olomouc-expedice-24-hodin",
+    kind: "novinka",
+    title: "Centrální sklad v Olomouci: jak zvládáme expedici do 24 hodin",
+    description:
+      "Jak funguje centrální sklad TARUS v Olomouci, co dodáme do 24 hodin a jak v e-shopu poznáte zboží skladem.",
+    answer:
+      "Materiál pro dřevostavby a šikmé střechy expedujeme z centrálního skladu v Olomouci. Zboží skladem doručíme po celé České republice do 24 hodin a kompletní objednávku připravíme na jednu paletu. Položky na objednávku mají v e-shopu uvedenou delší dobu dodání.",
+    author: robert,
+    published: "2026-12-01",
+    cover: {
+      src: "/images/mediazona/sklad-cover.jpg",
+      alt: "Budova centrálního skladu TARUS",
+    },
+    body: [
+      { type: "h2", id: "proc-jeden-sklad", text: "Proč jeden centrální sklad?" },
+      {
+        type: "p",
+        text: "Nový centrální sklad jsme spustili v roce 2025. Když materiál leží na jednom místě, vychystáme celou objednávku najednou a odjede jako jedna zásilka. Realizační firma na stavbě přebírá jednou, místo aby čekala na několik dodávek v různých dnech.",
+      },
+      { type: "h2", id: "co-do-24-hodin", text: "Co doručíme do 24 hodin?" },
+      {
+        type: "p",
+        text: "Zboží, které máme skladem, a to je 90 % sortimentu. V e-shopu ho poznáte podle označení „Skladem“ a „Odesíláme ihned“ i s počtem kusů. Položky na objednávku mají u sebe dobu dodání, nejčastěji 4 až 5 dnů.",
+      },
+      {
+        type: "tip",
+        title: "Jak objednat, aby to dorazilo včas",
+        text: "Uveďte přesnou adresu stavby, kontakt na přebírajícího a omezení příjezdu, třeba šířku cesty, nosnost nebo čas. Ušetříte si telefonování a zdržení. Když je v objednávce položka s delším dodáním, napište nám, jestli má zbytek odjet dřív.",
+      },
+      { type: "h2", id: "osobni-odber", text: "Kde si materiál vyzvednout osobně?" },
+      {
+        type: "list",
+        items: [
+          "Olomouc: Pavelkova 1210/10b, telefon +420 778 505 327.",
+          "Krnov: nám. Minoritů 2194/9, telefon +420 736 631 321.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Doručujete po celé České republice?",
+        a: "Ano. Z centrálního skladu v Olomouci rozvážíme po celé České republice.",
+      },
+      {
+        q: "Jak poznám, že je zboží skladem?",
+        a: "U produktu v e-shopu je označení „Skladem“ a počet kusů. Zboží na objednávku má uvedenou dobu dodání.",
+      },
+    ],
+    status: "pripraveno",
+  },
+  {
+    slug: "spoustime-mediazonu",
+    kind: "novinka",
+    title: "Spouštíme Mediazónu: rady z praxe, návody a novinky na jednom místě",
+    description:
+      "Nová sekce webu TARUS: porovnání materiálů, návody na montáž, recenze produktů a novinky z firmy. Krátce a s odkazem na produkt.",
+    answer:
+      "Mediazóna je nová sekce webu TARUS. Najdete v ní porovnání materiálů, návody na montáž, recenze produktů a novinky z firmy. Vycházíme z dotazů, které řešíme se zákazníky na prodejně a na stavbách.",
+    author: robert,
+    published: "2026-12-01",
+    cover: {
+      src: "/images/mediazona/mediazona-cover.jpg",
+      alt: "Tým TARUS před prodejnou",
+    },
+    body: [
+      { type: "h2", id: "co-najdete", text: "Co v Mediazóně najdete?" },
+      {
+        type: "list",
+        items: [
+          "Návody: jak vybrat a osadit kotevní patku nebo jak skrytě uchytit terasová prkna.",
+          "Recenze a porovnání: parozábrana proti parobrzdě, vruty proti kotevním hřebíkům.",
+          "Novinky: nové produkty skladem a dění v TARUS.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Každý článek začíná krátkou odpovědí. Technické hodnoty přebíráme z technických listů výrobců a u doporučených produktů najdete odkaz přímo do e-shopu.",
+      },
+      { type: "h2", id: "dotaz", text: "Máte téma, které bychom měli rozebrat?" },
+      {
+        type: "p",
+        text: "Napište nám na obchod@tarus.cz. Z nejčastějších dotazů připravíme další články.",
+      },
+    ],
+    status: "pripraveno",
   },
 ];
 
+// Na produkci (Vercel, větev main) jsou vidět jen publikované články. V náhledu
+// a lokálně se zobrazí všechny, aby šly zkontrolovat.
+function isVisible(a: Article) {
+  return a.status === "publikovano" || process.env.VERCEL_ENV !== "production";
+}
+
 export function getArticle(slug: string) {
-  return articles.find((a) => a.slug === slug);
+  return articles.find((a) => a.slug === slug && isVisible(a));
 }
 
 // Nejnovější první.
 export function getArticles() {
-  return [...articles].sort((a, b) => b.published.localeCompare(a.published));
+  return articles.filter(isVisible).sort((a, b) => b.published.localeCompare(a.published));
 }
 
 export function withUtm(url: string, slug: string) {
