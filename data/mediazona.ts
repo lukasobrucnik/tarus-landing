@@ -718,6 +718,440 @@ export const articles: Article[] = [
     ],
     status: "pripraveno",
   },
+
+  // ----------------------------------------------------------------------
+  // Návrhy z 3. 12. 2026 — čekají na schválení. Podklady pro focení, natáčení
+  // a otevřené otázky: docs/mediazona-navrhy-clanku.md
+  // ----------------------------------------------------------------------
+  {
+    slug: "zemni-vruty-misto-betonu",
+    kind: "navod",
+    title: "Zemní vruty místo betonu: jak vybrat délku a založit pergolu, plot nebo terasu",
+    description:
+      "Kdy se zemní vruty vyplatí místo betonových patek, jakou délku zvolit pro pergolu, plot, terasu nebo zahradní domek a jak je správně zašroubovat.",
+    answer:
+      "Zemní vrut nahrazuje betonovou patku: zašroubuje se do rostlé zeminy a hned se může zatížit, bez výkopu a bez čekání, až beton vyzraje. Na plot a lehkou pergolu obvykle stačí délka 800–1000 mm, na terasu a zahradní domek 1000–1200 mm, do svahu a do měkké nebo násypové zeminy 1600 mm a víc. Únosnost vždy závisí na zemině, takže u větších staveb ji ověřte se statikem nebo zkušebním zatížením.",
+    author: robert,
+    published: "2026-12-03",
+    specializationId: "tesarske-kovani",
+    cover: {
+      src: "/images/mediazona/zemni-vruty-cover.jpg",
+      alt: "Zemní vrut TARUS M se šestihrannou přírubou a žárově zinkovaným povrchem",
+    },
+    body: [
+      { type: "h2", id: "kdy-se-vyplati", text: "Kdy se zemní vruty vyplatí místo betonu?" },
+      {
+        type: "list",
+        items: [
+          "Chcete stavět hned. Vrut se dá zatížit ihned po zašroubování, beton patky potřebuje dny až týdny.",
+          "Na pozemek nezajede bagr ani domíchávač, nebo nechcete rozrýt trávník kolem stavby.",
+          "Stavíte ve svahu. Délku vrutu zvolíte podle terénu, místo abyste betonovali různě vysoké patky.",
+          "Stavba může jednou zmizet nebo se přestěhovat. Vrut jde vyšroubovat a podle výrobce použít znovu.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Zemní vrut není pro každý pozemek. Do skály, do zeminy plné velkých kamenů nebo do stavební suti ho bez předvrtání nezašroubujete. Tam je obvykle jednodušší klasická betonová patka.",
+      },
+      { type: "h2", id: "jakou-delku", text: "Jakou délku zemního vrutu zvolit?" },
+      {
+        type: "p",
+        text: "Všechny vruty TARUS M mají tělo o průměru 76 mm a žárově zinkovaný povrch. Liší se délkou, délkou závitu a velikostí příruby. Závit by měl sahat do únosné, rostlé zeminy, tedy pod ornici a pod hranici promrzání, která je v Česku obvykle kolem 80 cm.",
+      },
+      {
+        type: "table",
+        caption: "Zemní vruty TARUS M skladem (rozměry z výkresů výrobce)",
+        head: ["Rozměr", "Příruba", "Závit", "Matice", "Orientační použití"],
+        rows: [
+          ["76 × 800 mm", "120 mm", "310 mm", "M16", "Plot, lehká pergola, stojan na kola"],
+          ["76 × 1000 mm", "120 mm", "460 mm", "M16", "Pergola, přístřešek na dřevo, plot do měkčí zeminy"],
+          ["76 × 1200 mm", "160 mm", "610 mm", "M24", "Terasa, zahradní domek, carport"],
+          ["76 × 1600 mm", "160 mm", "910 mm", "M24", "Svah, násypy, větší zahradní stavby"],
+          ["76 × 2000 mm", "160 mm", "910 mm", "M24", "Měkká a jílovitá zemina, vyšší nároky"],
+          ["76 × 2500 mm", "160 mm", "910 mm", "M24", "Nejměkčí zeminy, velký výškový rozdíl terénu"],
+        ],
+      },
+      {
+        type: "tip",
+        title: "Únosnost nehádejte",
+        text: "Kolik vrut unese, rozhoduje zemina, ne katalog. Na pergolu nebo plot obvykle stačí zkušenost a doporučení z tabulky. U zahradního domku, carportu nebo čehokoli, kde bude sníh a vítr, si nechte únosnost potvrdit statikem nebo zkušebním zatížením na místě.",
+      },
+      { type: "h2", id: "jak-zasroubovat", text: "Jak zemní vrut správně zašroubovat?" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Vytyčte stavbu a označte místo každého sloupu. Na sloup připadá jeden vrut.",
+          "Ověřte, že v místě nevede kabel, plyn ani voda. Vrut jde do hloubky až 2,5 metru.",
+          "Do otvorů v přírubě zasuňte montážní tyč nebo instalační kříž. Jde to i elektrickým šroubovákem či vrtačkou s redukcí.",
+          "Šroubujte svisle a po každých pár otáčkách zkontrolujte svislost vodováhou ze dvou stran. Křivě založený vrut později nesrovnáte.",
+          "Zastavte, když je příruba ve výšce, kterou potřebujete. Vrut nevytáčejte zpátky, uvolnil by zeminu kolem závitu.",
+          "Na přírubu namontujte patku pro dřevěný sloup nebo ocelový prvek s odpovídající přírubou. Co přesně na váš vrut pasuje, vám poradíme.",
+        ],
+      },
+      {
+        type: "video",
+        title: "Robert ukazuje zašroubování zemního vrutu a osazení patky",
+        duration: "1:30",
+      },
+      { type: "h2", id: "jak-pripojit-sloup", text: "Jak připojit dřevěný sloup?" },
+      {
+        type: "p",
+        text: "Stejně jako u betonového základu: dřevo nesmí ležet na přírubě ani v zemi. Sloup osaďte do patky, která ho drží nad terénem, aby voda odtekla a spodní hrana dřeva po dešti oschla. Patka určená k zabetonování (BOVA 14-02) se na zemní vrut nehodí. Volte patku s kotevní deskou nebo závitem, kterou k přírubě přišroubujete. Rozdíl mezi typy patek vysvětlujeme v návodu na ukotvení dřevěného sloupu.",
+      },
+      {
+        type: "products",
+        title: "Zemní vruty skladem",
+        items: [
+          {
+            name: "Zemní vrut TARUS M 76 × 800 mm, příruba 120 mm, M16",
+            url: "https://eshop.tarus.cz/zemni-vrut-mtr-m-76-x-800-x-3-mm-hex-120mm-m16-zarovy-zinek",
+            image: "https://eshop.tarus.cz/uploads/variant/2820/pic/zemni-vrut.png",
+            note: "Plot a lehká pergola v pevné zemině.",
+          },
+          {
+            name: "Zemní vrut TARUS M 76 × 1000 mm, příruba 120 mm, M16",
+            url: "https://eshop.tarus.cz/zemni-vrut-mtr-m-76-x-1000-x-3-mm-hex-120mm-m16-zarovy-zinek",
+            image: "https://eshop.tarus.cz/uploads/variant/2819/pic/zemni-vrut.png",
+            note: "Pergoly a přístřešky, delší závit než u 800 mm.",
+          },
+          {
+            name: "Zemní vrut TARUS M 76 × 1200 mm, příruba 160 mm, M24",
+            url: "https://eshop.tarus.cz/zemni-vrut-mtr-m-76-x-1200-x-3-5-mm-hex-160mm-m24-zarovy-zinek",
+            image: "https://eshop.tarus.cz/uploads/variant/2818/pic/zemni-vrut.png",
+            note: "Terasy a zahradní domky, větší příruba pro patky a rošty.",
+          },
+          {
+            name: "Zemní vrut TARUS M 76 × 1600 mm, příruba 160 mm, M24",
+            url: "https://eshop.tarus.cz/zemni-vrut-mtr-m-76-x-1600-x-3-5-mm-hex-160mm-m24-zarovy-zinek",
+            image: "https://eshop.tarus.cz/uploads/variant/2816/pic/zemni-vrut.png",
+            note: "Do svahu, násypu a měkčí zeminy.",
+          },
+          {
+            name: "Zemní vruty — všechny délky",
+            url: "https://eshop.tarus.cz/katalog/zemni-vruty/1000",
+          },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Dá se zemní vrut zatížit hned po zašroubování?",
+        a: "Ano. Na rozdíl od betonu nemusíte čekat na vyzrání, sloupy a rošt můžete montovat ještě ten den.",
+      },
+      {
+        q: "Do jaké zeminy se zemní vruty nehodí?",
+        a: "Do skály, do zeminy s velkými kameny a do stavební suti. Tam vrut bez předvrtání neprojde a obvykle je jednodušší betonová patka.",
+      },
+      {
+        q: "Jde zemní vrut vyšroubovat a použít znovu?",
+        a: "Výrobce to uvádí jako jednu z výhod. Při zpětném zašroubování na novém místě ale znovu zkontrolujte svislost a únosnost zeminy.",
+      },
+      {
+        q: "Potřebuji ke stavbě na zemních vrutech povolení?",
+        a: "To nezáleží na typu základu, ale na stavbě samotné: na její velikosti a účelu. Pokud si nejste jisti, zeptejte se na stavebním úřadě dřív, než začnete.",
+      },
+    ],
+    status: "pripraveno",
+  },
+  {
+    slug: "tarus-tape-ktera-paska-na-co",
+    kind: "recenze",
+    title: "TARUS TAPE: kterou lepicí pásku na parozábranu, difuzní fólii a fasádu",
+    description:
+      "Přehled lepicích pásek TARUS TAPE: TOP, WIDE, CORNER, DACH, FASSADE, EXTREME a THERMO. Kterou na parozábranu, difuzní fólii, fasádu a pod kontralatě.",
+    answer:
+      "Na parozábrany a parobrzdy uvnitř patří TARUS TAPE TOP, na široké nebo nepřesné spoje WIDE a do rohů a koutů přeložená CORNER. Na difuzní fólii na střeše je určená DACH, na fasádní fólii FASSADE Plus. Venku, v chladu a na otevřených fasádách volte EXTREME, která odolá UV záření 12 měsíců a povětrnosti do −10 °C, a pod kontralatě butylovou THERMO.",
+    author: robert,
+    published: "2026-12-03",
+    cover: {
+      src: "/images/mediazona/pasky-cover.jpg",
+      alt: "Střecha s difuzní fólií TARUS, kontralatěmi a latěmi před pokládkou krytiny",
+    },
+    body: [
+      { type: "h2", id: "prehled", text: "Která páska patří kam?" },
+      {
+        type: "p",
+        text: "Membrána je jen tak těsná jako její spoje. Každá páska z řady TARUS TAPE je stavěná na jiný povrch a jiné podmínky, proto je dobré vybírat podle toho, co lepíte a kde.",
+      },
+      {
+        type: "image",
+        src: "/images/mediazona/pasky-rada.jpg",
+        alt: "Šest lepicích pásek TARUS TAPE: TOP, CORNER, DACH, FASSADE Plus, EXTREME a THERMO",
+        caption: "Řada TARUS TAPE. Každá páska má svůj podklad a své prostředí.",
+      },
+      {
+        type: "table",
+        caption: "Pásky TARUS TAPE ve srovnání (údaje z technických listů)",
+        head: ["Páska", "Na co", "Rozměr", "Odolnost UV", "Čím se liší"],
+        rows: [
+          ["TAPE TOP", "Parozábrany, parobrzdy, spoje OSB", "60 mm × 25 m", "3 měsíce", "Lepidlo s nanotechnologií, testováno s fóliemi TARUS"],
+          ["TAPE WIDE", "Totéž, nepřesné a široké spoje", "80 mm × 25 m", "3 měsíce", "Širší pás, rychlejší lepení"],
+          ["TAPE CORNER", "Rohy, kouty, napojení na okna", "60 mm a 160 mm × 25 m", "3 měsíce", "Krycí papír dělený na půl"],
+          ["TAPE DACH", "Difuzní fólie na střeše, průniky", "60 mm × 25 m", "—", "Difuzně otevřená, drží na netkané textilii"],
+          ["TAPE FASSADE Plus", "Fasádní fólie, průniky", "60 mm × 25 m", "—", "Pro fasádní fólie za provětrávanou fasádou"],
+          ["TAPE EXTREME", "Venkovní spoje, provětrávané fasády", "60 mm × 25 m", "12 měsíců", "Odolá povětrnosti do −10 °C, verze WHITE QUICK bez krycího papíru"],
+          ["TAPE THERMO", "Pod kontralatě, průniky vrutů", "50 mm × 15 m", "—", "Butylkaučuk, těsní kolem hřebíku i vrutu"],
+        ],
+      },
+      { type: "h2", id: "parozabrana", text: "Jakou pásku na parozábranu a parobrzdu?" },
+      {
+        type: "p",
+        text: "Uvnitř na teplé straně izolace lepte přesahy a prostupy páskou TARUS TAPE TOP. Je testovaná s parozábranami TARUS BLUE, TARUS NANO a parobrzdou Vapor. Kde fólie nedosedá přesně, ušetří čas širší TAPE WIDE. Do rohů, koutů a na napojení kolem oken je určená přeložená TAPE CORNER: krycí papír se sundává po polovinách, takže pásku nejdřív přesně usadíte do rohu a teprve potom přilepíte druhou stranu.",
+      },
+      {
+        type: "video",
+        youtubeId: "nU-5KWXMChg",
+        title: "TARUS TAPE TOP: lepicí páska na parozábrany a parobrzdy",
+        duration: "0:29",
+        uploadDate: "2026-11-20T08:21:31-08:00",
+      },
+      { type: "h2", id: "difuzni-folie", text: "Čím lepit difuzní a fasádní fólii?" },
+      {
+        type: "p",
+        text: "Na vnější straně izolace musí spoj zůstat difuzně otevřený, aby nezastavil vlhkost na cestě ven. Proto má TAPE DACH nosnou vrstvu z netkané textilie, která páru pouští a dobře drží na povrchu difuzních fólií. Používá se na přesahy, drobné opravy a utěsnění průniků, jako jsou potrubí nebo stožár antény. Za provětrávanou fasádou volte stejně stavěnou TAPE FASSADE Plus.",
+      },
+      {
+        type: "p",
+        text: "Pokud spoj zůstane venku delší dobu na slunci a v počasí, sáhněte po TAPE EXTREME. Podle výrobce odolá UV záření a povětrnosti až do −10 °C a spoje vydrží venku nezakryté až 12 měsíců. Verze WHITE QUICK nemá krycí papír, takže se s ní na lešení pracuje rychleji.",
+      },
+      { type: "h2", id: "kontralate", text: "Proč dávat pásku pod kontralatě?" },
+      {
+        type: "p",
+        text: "Každý hřebík nebo vrut, kterým kontralať přikotvíte, prorazí difuzní fólii. Při dešti, foukaném sněhu nebo u nízkého sklonu může kolem něj zatékat do izolace. TAPE THERMO je butylkaučuková páska, která se kolem dříku hřebíku sama uzavře.",
+      },
+      {
+        type: "list",
+        items: [
+          "Doporučená je u střech se sklonem pod 22°, u vyšších tříd těsnosti pojistné hydroizolace a tam, kde má fólie dočasně zakrývat stavbu.",
+          "Nalepte ji na fólii v místě budoucí kontralatě, ne na kontralať.",
+          "Stejně utěsníte i místa, kde budete kotvit přes parozábranu: pásku nalepte dřív, než vrut nebo hřebík projde fólií.",
+        ],
+      },
+      {
+        type: "tip",
+        title: "Aby páska držela",
+        text: "Podklad musí být suchý a bez prachu, pilin a mastnoty. Pásku nenapínejte, pokládejte ji volně a po celé délce ji pevně přitlačte, nejlépe přítlačným válečkem. Přilepený spoj nemá být trvale namáhaný tahem.",
+      },
+      {
+        type: "products",
+        title: "Pásky na vnitřní stranu",
+        items: [
+          {
+            name: "TARUS TAPE TOP 60 mm × 25 m",
+            url: "https://eshop.tarus.cz/tarus-tape-top-60-mm-x-25-m-10-ks-v-baleni",
+            image: "https://eshop.tarus.cz/uploads/variant/3863/pic/trus-tape-bila-2.jpg",
+            note: "Základní páska na parozábrany, parobrzdy a spoje OSB.",
+          },
+          {
+            name: "TARUS TAPE WIDE 80 mm × 25 m",
+            url: "https://eshop.tarus.cz/tarus-tape-wide-80-mm-x-25-m-6-ks-v-baleni",
+            note: "Širší pás na nepřesné spoje.",
+          },
+          {
+            name: "TARUS TAPE CORNER přeložená 60 mm × 25 m",
+            url: "https://eshop.tarus.cz/tarus-tape-corner-prelozena-60-mm-x-25-m-10-ks-v-baleni",
+            image: "https://eshop.tarus.cz/uploads/variant/11526/pic/tarus-paska-bila-80x25-pulena.jpg",
+            note: "Do rohů, koutů a kolem oken.",
+          },
+        ],
+      },
+      {
+        type: "products",
+        title: "Pásky na vnější stranu a pod kontralatě",
+        items: [
+          {
+            name: "TARUS TAPE DACH 60 mm × 25 m",
+            url: "https://eshop.tarus.cz/tarus-tape-dach-60-mm-x-25-m-10-ks-v-baleni",
+            image: "https://eshop.tarus.cz/uploads/variant/505/pic/dach-50x25-2-kopie.jpg",
+            note: "Přesahy a průniky difuzní fólie na střeše.",
+          },
+          {
+            name: "TARUS TAPE FASSADE Plus 60 mm × 25 m",
+            url: "https://eshop.tarus.cz/tarus-tape-fassade-plus-60-mm-x-25-m-10-ks-v-baleni",
+            image: "https://eshop.tarus.cz/uploads/variant/12166/pic/tarus-tape-fassade.PNG",
+            note: "Pro fasádní fólie za provětrávanou fasádou.",
+          },
+          {
+            name: "TARUS TAPE EXTREME BLACK 60 mm × 25 m",
+            url: "https://eshop.tarus.cz/tarus-tape-extreme-black-60-mm-x-25-m-10-ks-v-baleni",
+            image: "https://eshop.tarus.cz/uploads/variant/99/pic/exblack.jpg",
+            note: "Venkovní spoje a fasády, UV odolnost 12 měsíců.",
+          },
+          {
+            name: "TARUS TAPE THERMO 50 mm × 15 m",
+            url: "https://eshop.tarus.cz/tarus-tape-thermo-0-9-mm-x-50-mm-x-15-m-12-ks-v-baleni",
+            image: "https://eshop.tarus.cz/uploads/variant/173/pic/39191012.jpg",
+            note: "Butylová páska pod kontralatě a na průniky vrutů.",
+          },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Můžu na parozábranu použít obyčejnou lepicí pásku?",
+        a: "Ne. Běžná páska časem ztratí přilnavost a spoj přestane být vzduchotěsný. Systémové pásky TARUS TAPE jsou s fóliemi TARUS testované a určené pro trvalé lepení.",
+      },
+      {
+        q: "Jaký je rozdíl mezi TAPE TOP a TAPE WIDE?",
+        a: "Použití je stejné, liší se šířkou: TOP má 60 mm, WIDE 80 mm. Širší páska se hodí na nepřesné spoje a tam, kde chcete mít větší rezervu.",
+      },
+      {
+        q: "Dá se lepit v zimě?",
+        a: "Řiďte se teplotou zpracování v technickém listu konkrétní pásky. Vždy lepte na suchý podklad bez námrazy a pásku pořádně přitlačte. Pro spoje, které zůstanou v zimě venku, je určená TAPE EXTREME.",
+      },
+      {
+        q: "Je TAPE THERMO pod kontralatě nutná?",
+        a: "Doporučujeme ji u střech se sklonem pod 22°, u vyšších tříd těsnosti a tam, kde fólie dočasně zakrývá stavbu. U strmých střech s plnohodnotnou krytinou rozhoduje projekt.",
+      },
+    ],
+    status: "pripraveno",
+  },
+  {
+    slug: "nerez-a2-nebo-a4-terasa-molo-bazen",
+    kind: "recenze",
+    title: "Nerez A2, nebo A4? Jaké vruty na terasu, molo a k bazénu",
+    description:
+      "Rozdíl mezi nerezovou ocelí A2 a A4 u vrutů a spojovacího materiálu. Kdy stačí A2 a kdy je nutná A4: terasa, fasáda, molo, bazén a posypová sůl.",
+    answer:
+      "Nerez A2 stačí na běžnou terasu, fasádu, plot nebo pergolu ve vnitrozemí. Nerez A4 obsahuje navíc molybden, který ji chrání před chloridy, proto patří všude, kde je sůl nebo chlór: k bazénu, na molo, k moři a tam, kam se v zimě sype sůl. Hlavní pravidlo je nemíchat: nerezový vrut do nerezového kování, ne do pozinku.",
+    author: robert,
+    published: "2026-12-03",
+    specializationId: "nerez",
+    cover: {
+      src: "/images/mediazona/nerez-cover.jpg",
+      alt: "Dřevěné molo nad jezerem, kde je spojovací materiál trvale u vody",
+    },
+    body: [
+      { type: "h2", id: "rozdil", text: "Jaký je rozdíl mezi nerezí A2 a A4?" },
+      {
+        type: "p",
+        text: "Obě jsou austenitické nerezové oceli s chromem a niklem. Označení A2 a A4 udává skupinu oceli u spojovacího materiálu. Nerez A2 odpovídá nejčastěji oceli 1.4301 (AISI 304). Nerez A4 obsahuje navíc asi 2 % molybdenu a odpovídá nejčastěji oceli 1.4401 nebo 1.4571 (AISI 316). Právě molybden dělá A4 odolnější proti chloridům, které nerez napadají bodovou korozí.",
+      },
+      {
+        type: "image",
+        src: "/images/mediazona/nerez-a2-a4.jpg",
+        alt: "Terasový vrut z nerezi A2 a terasový vrut z nerezi A4 vedle sebe",
+        caption: "Nahoře terasový vrut A2 se zápustnou hlavou, dole terasový vrut A4 se stupňovitou hlavou.",
+      },
+      {
+        type: "table",
+        caption: "Nerez A2 a A4 ve srovnání",
+        head: ["", "Nerez A2", "Nerez A4"],
+        rows: [
+          ["Typická ocel", "1.4301 (AISI 304)", "1.4401 / 1.4571 (AISI 316)"],
+          ["Molybden", "Ne", "Asi 2 %"],
+          ["Odolnost proti soli a chlóru", "Omezená", "Vysoká"],
+          ["Kam patří", "Terasa, fasáda, plot, pergola ve vnitrozemí", "Bazén, molo, přímoří, posypová sůl, průmysl"],
+          ["Cena", "Nižší", "Vyšší"],
+        ],
+      },
+      { type: "h2", id: "kdy-a2", text: "Kdy stačí nerez A2?" },
+      {
+        type: "list",
+        items: [
+          "Dřevěná terasa, plot, pergola nebo fasáda na zahradě ve vnitrozemí.",
+          "Modřín, dub a exotické dřeviny, kde pozinkovaný vrut nechá kolem hlavy tmavou skvrnu. Na třísloviny ve dřevě nerez A2 stačí.",
+          "Místa, kam se neodstřikuje voda s chlórem a kam se v zimě nesype sůl.",
+        ],
+      },
+      { type: "h2", id: "kdy-a4", text: "Kdy je potřeba nerez A4?" },
+      {
+        type: "list",
+        items: [
+          "Terasa kolem bazénu, kam stříká voda s chlórem nebo se solí.",
+          "Molo, lávka a přístav, kde je spojovací materiál trvale u vody.",
+          "Vjezd, schody a rampy, kam se v zimě sype sůl.",
+          "Stavby u moře a v průmyslovém prostředí s agresivním ovzduším.",
+        ],
+      },
+      {
+        type: "tip",
+        title: "Pozor na kryté bazény",
+        text: "Ve vzduchu kryté bazénové haly se drží výpary chlóru. Pro nosné spoje tam platí zvláštní požadavky, které běžná nerez A4 nemusí splnit. Spojovací materiál pro nosnou konstrukci v bazénové hale proto vždy navrhuje statik.",
+      },
+      { type: "h2", id: "ocelovy-rost", text: "Jak přišroubovat prkna k ocelové konstrukci?" },
+      {
+        type: "p",
+        text: "Na ocelový rošt nebo nosník do tloušťky 6 mm je určený terasový vrut CABRI bimetal A4. Provrtá dřevo i ocel najednou, bez předvrtání. Z oceli musí vyčnívat alespoň 23 mm, proto délku volte podle prkna: 45 mm pro prkna do 20 mm, 55 mm do 30 mm, 65 mm do 40 mm a 75 mm do 50 mm. Na m² počítejte asi 35 vrutů.",
+      },
+      {
+        type: "video",
+        title: "Robert ukazuje rozdíl mezi vruty A2 a A4 na vzorcích ze skladu",
+        duration: "2 min",
+      },
+      { type: "h2", id: "nemichat", text: "Proč nemíchat nerez s pozinkem?" },
+      {
+        type: "p",
+        text: "Když se ve vlhku dotýkají dva různé kovy, ten méně ušlechtilý koroduje rychleji. U nerezového vrutu v pozinkovaném kování tak rezaví zinek kolem vrutu. Do nerezového kování proto dávejte nerezové vruty a do pozinkovaného kování vruty, které výrobce kování předepisuje.",
+      },
+      {
+        type: "products",
+        title: "Nerez A2 — terasa, fasáda, plot",
+        items: [
+          {
+            name: "Terasový vrut nerez A2 5 × 60 mm, TX 25, 400 ks",
+            url: "https://eshop.tarus.cz/terasovy-vrut-nerez-a2-cast-zavit-zapustna-hl-5-x-60-mm-tx-25-400-ks-v-baleni",
+            image: "https://eshop.tarus.cz/uploads/variant/1891/pic/mar.png",
+            note: "Malá zápustná hlava, frézovací kapsy, i do exotických dřevin.",
+          },
+          {
+            name: "Terasový vrut A2 5,5 × 70 mm, částečný závit, SIT 20, 150 ks",
+            url: "https://eshop.tarus.cz/49408-3-terasovy-vrut-a2-5-5-x-70-mm-castecny-zavit-sit-20-nerez-150-ks-v-baleni",
+            note: "Částečný závit přitáhne prkno k roštu.",
+          },
+          {
+            name: "Hřebíky 34° TARUS 2,8 × 80 mm konvexní nerez A2",
+            url: "https://eshop.tarus.cz/hrebiky-34-tarus-2-8-x-80-konvexni-nerez-a2-1-250-ks",
+            image: "https://eshop.tarus.cz/uploads/variant/1143/pic/hrebiky-34-tarus-2-8x80-konexni-nerez-2.jpg",
+            note: "Do hřebíkovačky na fasádní obklady a ploty.",
+          },
+        ],
+      },
+      {
+        type: "products",
+        title: "Nerez A4 — bazén, molo, sůl",
+        items: [
+          {
+            name: "Terasový vrut RT5 A4 5,5 × 60 mm, stupňovitá hlava, 200 ks",
+            url: "https://eshop.tarus.cz/02594-2-terasovy-vrut-stupnovita-hlava-rt5-5-5-x-60-a4-sit-20-200-ks-v-bal",
+            image: "https://eshop.tarus.cz/uploads/variant/3009/pic/rt1.jpg",
+            note: "Stupňovitá hlava prkno přitáhne a zapustí se čistě.",
+          },
+          {
+            name: "Terasový vrut CABRI bimetal A4 5,5 × 65 mm, 150 ks",
+            url: "https://eshop.tarus.cz/06134-6-terasovy-vrut-cabri-bimetal-a4-5-5-x-65-mm-150-ks-v-baleni",
+            image: "https://eshop.tarus.cz/uploads/variant/2624/pic/cab1.jpg",
+            note: "Dřevo přímo na ocel do 6 mm, bez předvrtání.",
+          },
+          {
+            name: "GleitFix AE 22 CS se samovrtnými šrouby A4, 24 ks",
+            url: "https://eshop.tarus.cz/gleitfix-ae-22-cs-24-ks-bal-se-samovrtnymi-srouby-a4-na-pocatecni-a-koncove-lamely-34756",
+            note: "Skryté uchycení první a poslední lamely, šrouby A4.",
+          },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Je nerezový vrut magnetický?",
+        a: "Austenitická nerez A2 i A4 je v základu nemagnetická. Tvářením za studena při výrobě vrutu se ale může mírně zmagnetizovat, takže magnet o kvalitě nerezi nic spolehlivě neřekne.",
+      },
+      {
+        q: "Může nerez A2 rezavět?",
+        a: "Ano, pokud je trvale ve styku se solí nebo chlórem. Na povrchu se pak objeví rezavé tečky. Proto u bazénu, na molu a tam, kam se sype sůl, volte A4.",
+      },
+      {
+        q: "Stačí na modřínovou terasu A2?",
+        a: "Ano. Na třísloviny v modřínu nerez A2 stačí. A4 má smysl jen tehdy, když je terasa u bazénu nebo kam se v zimě sype sůl.",
+      },
+      {
+        q: "Můžu nerezový vrut zašroubovat do pozinkovaného kování?",
+        a: "Nedoporučujeme. Ve vlhku vzniká kontaktní koroze a zinek kolem vrutu rezaví rychleji. Použijte vruty, které předepisuje výrobce kování.",
+      },
+    ],
+    status: "pripraveno",
+  },
 ];
 
 // Na produkci (Vercel, větev main) jsou vidět jen publikované články. V náhledu
