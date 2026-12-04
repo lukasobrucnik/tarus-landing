@@ -71,6 +71,12 @@ export default function PrivacyPage() {
           identifikaci konkrétní osoby.
         </li>
         <li>
+          <strong className="text-ink">Měření účinnosti reklam.</strong> Pouze
+          se souhlasem načítáme Google Tag Manager a měření konverzí Google Ads,
+          abychom věděli, kolik poptávek přišlo z našich reklam. Právní základ:
+          souhlas (čl. 6 odst. 1 písm. a) GDPR), který můžete kdykoli odvolat.
+        </li>
+        <li>
           <strong className="text-ink">Obchodní sdělení.</strong> E-maily s
           nabídkou posíláme pouze se souhlasem nebo na základě existujícího
           obchodního vztahu a vždy s možností odhlášení.
@@ -87,7 +93,7 @@ export default function PrivacyPage() {
         <li>hosting a měření výkonu webu (Vercel Inc.),</li>
         <li>odesílání e-mailů z formuláře (Resend),</li>
         <li>správa poptávek a kancelářský software (Microsoft 365),</li>
-        <li>statistiky návštěvnosti (Google Analytics, pouze se souhlasem),</li>
+        <li>statistiky návštěvnosti a měření reklam (Google Analytics, Google Tag Manager, Google Ads – pouze se souhlasem),</li>
         <li>účetní, právní a přepravní partneři v rozsahu nutném pro plnění zakázky.</li>
       </ul>
       <p>
@@ -100,8 +106,8 @@ export default function PrivacyPage() {
       <p>
         Web používá nezbytné technické úložiště prohlížeče, například pro
         zapamatování vaší volby v cookie liště. To nevyžaduje souhlas.
-        Analytické cookies Google Analytics nasadíme jen
-        pokud v cookie liště vyjádříte souhlas; bez něj se nenačítají. Cookies můžete kdykoli smazat nebo zablokovat v
+        Analytické a reklamní cookies (Google Analytics, Google Ads přes Google
+        Tag Manager) nasadíme jen pokud v cookie liště vyjádříte souhlas; bez něj se nenačítají. Cookies můžete kdykoli smazat nebo zablokovat v
         nastavení prohlížeče; základní obsah webu tím omezen není. Svou volbu
         v cookie liště obnovíte smazáním dat webu tarus.cz v prohlížeči.
       </p>

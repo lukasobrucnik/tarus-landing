@@ -3,6 +3,7 @@
 import * as React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { sendGAEvent } from "@next/third-parties/google";
+import { pushDataLayer } from "@/components/ConsentGTM";
 import { Dialog } from "@/components/ui/Dialog";
 import { Input, Textarea } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
@@ -256,6 +257,8 @@ export function ContactModalProvider({ children }: { children: React.ReactNode }
       } else {
         setFormStatus("success");
         sendGAEvent("event", "generate_lead", { form: "contact_modal" });
+        // GTM trigger "generate_lead" fires the Google Ads conversion.
+        pushDataLayer("generate_lead", { form: "contact_modal" });
       }
     } catch {
       setServerError("Připojení se nezdařilo. Zkontrolujte internet a zkuste to znovu.");

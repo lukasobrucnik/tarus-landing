@@ -39,7 +39,8 @@ export function CookieBanner() {
           <div className="flex w-full max-w-sm flex-col gap-3 border border-white/10 bg-ink px-5 py-4 text-paper shadow-[0_8px_30px_rgba(0,0,0,0.35)]">
             <p className="text-sm leading-relaxed text-paper/70">
               Používáme nezbytné technické úložiště. S vaším souhlasem také
-              analytické cookies (Google Analytics) pro měření návštěvnosti.{" "}
+              analytické a reklamní cookies (Google Analytics, Google Ads) pro
+              měření návštěvnosti a účinnosti reklam.{" "}
               <Link href="/privacy" className="text-paper/90 underline underline-offset-2 hover:text-brand">
                 Více informací
               </Link>

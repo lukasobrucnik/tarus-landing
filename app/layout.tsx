@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow, Inter } from "next/font/google";
 import { ConsentAnalytics } from "@/components/ConsentAnalytics";
+import { ConsentGTM } from "@/components/ConsentGTM";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
@@ -232,6 +233,9 @@ export default function RootLayout({
         </MotionProvider>
         {process.env.NEXT_PUBLIC_GA_ID && (
           <ConsentAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
+        )}
+        {process.env.NEXT_PUBLIC_GTM_ID && (
+          <ConsentGTM gtmId={process.env.NEXT_PUBLIC_GTM_ID} />
         )}
         <Analytics />
         <SpeedInsights />
