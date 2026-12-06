@@ -829,6 +829,7 @@ export const articles: Article[] = [
           {
             name: "Zemní vruty — všechny délky",
             url: "https://eshop.tarus.cz/katalog/zemni-vruty/1000",
+            image: "https://eshop.tarus.cz/uploads/variant/2817/pic/zemni-vrut.png",
           },
         ],
       },
@@ -940,6 +941,7 @@ export const articles: Article[] = [
           {
             name: "TARUS TAPE WIDE 80 mm × 25 m",
             url: "https://eshop.tarus.cz/tarus-tape-wide-80-mm-x-25-m-6-ks-v-baleni",
+            image: "https://eshop.tarus.cz/uploads/variant/11306/pic/taruspaskabila80x25.jpg",
             note: "Širší pás na nepřesné spoje.",
           },
           {
@@ -1086,6 +1088,7 @@ export const articles: Article[] = [
           {
             name: "Terasový vrut A2 5,5 × 70 mm, částečný závit, SIT 20, 150 ks",
             url: "https://eshop.tarus.cz/49408-3-terasovy-vrut-a2-5-5-x-70-mm-castecny-zavit-sit-20-nerez-150-ks-v-baleni",
+            image: "https://eshop.tarus.cz/uploads/variant/1272/pic/40056744.jpg",
             note: "Částečný závit přitáhne prkno k roštu.",
           },
           {
@@ -1115,6 +1118,7 @@ export const articles: Article[] = [
           {
             name: "GleitFix AE 22 CS se samovrtnými šrouby A4, 24 ks",
             url: "https://eshop.tarus.cz/gleitfix-ae-22-cs-24-ks-bal-se-samovrtnymi-srouby-a4-na-pocatecni-a-koncove-lamely-34756",
+            image: "https://eshop.tarus.cz/uploads/variant/4296/pic/34626-1-jpg-1920x1920-1.jpg",
             note: "Skryté uchycení první a poslední lamely, šrouby A4.",
           },
         ],
