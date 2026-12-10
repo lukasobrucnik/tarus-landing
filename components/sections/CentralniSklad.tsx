@@ -161,6 +161,9 @@ const BORDER_MARGIN = 5;
 // Olomouc (17.25°E, 49.59°N) and Krnov (17.70°E, 50.09°N) in viewBox space
 const OLOMOUC = { x: 579, y: 258 };
 const KRNOV = { x: 630, y: 170 };
+// Central warehouse — Vysočina, a touch west of Jihlava (15.59°E, 49.40°N
+// ≈ x 393, y 291). Shown without a city name, only as „Centrální sklad“.
+const SKLAD = { x: 380, y: 291 };
 
 // Zones under the HTML labels + markers — dots there are removed entirely
 // (a partially covered dot looks worse than no dot at all).
@@ -179,11 +182,13 @@ type ClearCircle = { x: number; y: number; r: number };
 // Desktop-tuned fallback, used for the very first paint before the
 // ResizeObserver measurement lands — avoids a flash of misaligned dots.
 const DEFAULT_CLEAR_RECTS: ClearRect[] = [
-  { x1: 330, y1: 240, x2: 571, y2: 270 }, // „Centrální sklad · Olomouc“
+  { x1: 240, y1: 273, x2: 372, y2: 303 }, // „Centrální sklad“
+  { x1: 460, y1: 256, x2: 573, y2: 265 }, // „Pobočka · Olomouc“
   { x1: 496, y1: 168, x2: 624, y2: 177 }, // „Pobočka · Krnov“
 ];
 const DEFAULT_CLEAR_CIRCLES: ClearCircle[] = [
-  { x: OLOMOUC.x, y: OLOMOUC.y, r: 15 },
+  { x: SKLAD.x, y: SKLAD.y, r: 15 },
+  { x: OLOMOUC.x, y: OLOMOUC.y, r: 9 },
   { x: KRNOV.x, y: KRNOV.y, r: 9 },
 ];
 
@@ -217,10 +222,8 @@ const CANDIDATE_DOTS: { x: number; y: number }[] = (() => {
 // large the SVG is actually rendering at the current viewport.
 function useLabelClearance(
   svgRef: React.RefObject<SVGSVGElement | null>,
-  olomoucLabelRef: React.RefObject<HTMLSpanElement | null>,
-  olomoucMarkerRef: React.RefObject<HTMLSpanElement | null>,
-  krnovLabelRef: React.RefObject<HTMLSpanElement | null>,
-  krnovMarkerRef: React.RefObject<HTMLSpanElement | null>
+  labelRefs: React.RefObject<HTMLSpanElement | null>[],
+  markerRefs: React.RefObject<HTMLSpanElement | null>[]
 ) {
   const [clearRects, setClearRects] = useState<ClearRect[]>(DEFAULT_CLEAR_RECTS);
   const [clearCircles, setClearCircles] = useState<ClearCircle[]>(DEFAULT_CLEAR_CIRCLES);
@@ -254,16 +257,14 @@ function useLabelClearance(
       if (svgBox.width === 0) return;
       const scale = 760 / svgBox.width; // viewBox units per rendered CSS px
 
-      const rects = [
-        rectFor(olomoucLabelRef.current, svgBox, scale, 4),
-        rectFor(krnovLabelRef.current, svgBox, scale, 4),
-      ].filter((r): r is ClearRect => r !== null);
+      const rects = labelRefs
+        .map((r) => rectFor(r.current, svgBox, scale, 4))
+        .filter((r): r is ClearRect => r !== null);
       if (rects.length) setClearRects(rects);
 
-      const circles = [
-        circleFor(olomoucMarkerRef.current, svgBox, scale, 3),
-        circleFor(krnovMarkerRef.current, svgBox, scale, 3),
-      ].filter((c): c is ClearCircle => c !== null);
+      const circles = markerRefs
+        .map((r) => circleFor(r.current, svgBox, scale, 3))
+        .filter((c): c is ClearCircle => c !== null);
       if (circles.length) setClearCircles(circles);
     }
 
@@ -281,8 +282,9 @@ function useLabelClearance(
   return { clearRects, clearCircles };
 }
 
-// Farthest border point from Olomouc is the western tip (~590 units)
-const FULL_R = 640;
+// Farthest border point from the central warehouse is the western tip
+// (~410 units) — a little headroom so the wavefront fully leaves the map
+const FULL_R = 460;
 const WAVE_DELAY = 0.3;
 const WAVE_DURATION = 1.6;
 // Shared pulse cycle — the map wave and the marker ping both run on this
@@ -293,6 +295,8 @@ function CoverageMap() {
   const prefersReducedMotion = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
+  const skladLabelRef = useRef<HTMLSpanElement>(null);
+  const skladMarkerRef = useRef<HTMLSpanElement>(null);
   const olomoucLabelRef = useRef<HTMLSpanElement>(null);
   const olomoucMarkerRef = useRef<HTMLSpanElement>(null);
   const krnovLabelRef = useRef<HTMLSpanElement>(null);
@@ -301,10 +305,8 @@ function CoverageMap() {
 
   const { clearRects, clearCircles } = useLabelClearance(
     svgRef,
-    olomoucLabelRef,
-    olomoucMarkerRef,
-    krnovLabelRef,
-    krnovMarkerRef
+    [skladLabelRef, olomoucLabelRef, krnovLabelRef],
+    [skladMarkerRef, olomoucMarkerRef, krnovMarkerRef]
   );
   const dots = useMemo(
     () => CANDIDATE_DOTS.filter((d) => !isCleared(d.x, d.y, clearRects, clearCircles)),
@@ -316,13 +318,13 @@ function CoverageMap() {
   const brandRadius = prefersReducedMotion ? FULL_R : inView ? FULL_R : 0;
 
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} className="@container relative">
       <svg
         ref={svgRef}
         viewBox="0 0 760 440"
         className="h-auto w-full"
         role="img"
-        aria-label="Mapa České republiky — expedice z centrálního skladu v Olomouci do 24 hodin po celé ČR"
+        aria-label="Mapa České republiky — centrální sklad, pobočky Olomouc a Krnov, expedice do 24 hodin po celé ČR"
       >
         <defs>
           <clipPath id="cz-clip">
@@ -330,8 +332,8 @@ function CoverageMap() {
           </clipPath>
           <clipPath id="cz-wave-clip">
             <motion.circle
-              cx={OLOMOUC.x}
-              cy={OLOMOUC.y}
+              cx={SKLAD.x}
+              cy={SKLAD.y}
               initial={false}
               animate={{ r: brandRadius }}
               transition={
@@ -359,7 +361,7 @@ function CoverageMap() {
           ))}
         </g>
 
-        {/* Brand layer — same dots, revealed by the expanding wave from Olomouc */}
+        {/* Brand layer — same dots, revealed by the expanding wave from the central warehouse */}
         <g clipPath="url(#cz-wave-clip)" className="fill-brand" opacity={0.85}>
           {dots.map((d) => (
             <circle key={`w-${d.x}-${d.y}`} cx={d.x} cy={d.y} r={DOT_R} />
@@ -367,7 +369,7 @@ function CoverageMap() {
         </g>
 
         {/* Continuous delivery pulses — soft gradient wavefronts expanding
-            from Olomouc all the way to the western border. Clipped hard to
+            from the central warehouse all the way to the border. Clipped hard to
             the country outline (both on the group and each circle), so the
             wave never bleeds outside the map. */}
         {waveOn && (
@@ -376,8 +378,8 @@ function CoverageMap() {
                 The marker ping below shares the exact same cycle + delay,
                 so it always fires together with the wave, never on its own. */}
             <motion.circle
-              cx={OLOMOUC.x}
-              cy={OLOMOUC.y}
+              cx={SKLAD.x}
+              cy={SKLAD.y}
               fill="url(#cz-wave-grad)"
               clipPath="url(#cz-clip)"
               initial={{ r: 30, opacity: 0 }}
@@ -398,19 +400,19 @@ function CoverageMap() {
           real rendered size/position is measured by useLabelClearance so
           the dot-grid gap always matches, on phones too) ── */}
 
-      {/* Olomouc — central warehouse */}
+      {/* Central warehouse (no city named) */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: inView ? 1 : 0 }}
         transition={{ duration: 0.4, delay: WAVE_DELAY, ease: EASE }}
         className="absolute -translate-x-1/2 -translate-y-1/2"
         style={{
-          left: `${(OLOMOUC.x / 760) * 100}%`,
-          top: `${(OLOMOUC.y / 440) * 100}%`,
+          left: `${(SKLAD.x / 760) * 100}%`,
+          top: `${(SKLAD.y / 440) * 100}%`,
         }}
         aria-hidden="true"
       >
-        <span ref={olomoucMarkerRef} className="relative flex h-3.5 w-3.5">
+        <span ref={skladMarkerRef} className="relative flex h-3.5 w-3.5">
           {/* Ping = the wave's local echo: identical cycle, delay, easing
               AND pacing (travels for the same 90% of the cycle as the map
               wave). Both launch in the exact same frame and move together. */}
@@ -431,14 +433,42 @@ function CoverageMap() {
           <span className="relative inline-flex h-3.5 w-3.5 rounded-full bg-brand shadow-[0_0_18px_9px_rgba(0,167,231,0.36),0_0_5px_2px_rgba(0,167,231,0.82)]" />
         </span>
         <span
-          ref={olomoucLabelRef}
-          className="absolute right-full top-[calc(50%-3px)] mr-2.5 -translate-y-1/2 whitespace-nowrap px-1.5 py-0.5 font-label-md text-[14px] font-semibold uppercase tracking-wider text-ink"
+          ref={skladLabelRef}
+          className="absolute right-full top-[calc(50%-0.2em)] mr-[0.7em] -translate-y-1/2 whitespace-nowrap px-[0.4em] py-[0.15em] font-label-md text-[length:2.9cqw] font-semibold uppercase tracking-wider text-ink"
         >
-          Centrální sklad · Olomouc
+          Centrální sklad
         </span>
       </motion.div>
 
-      {/* Krnov — branch (visibly present, deliberately quieter than Olomouc) */}
+      {/* Olomouc — branch */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: inView ? 1 : 0 }}
+        transition={{
+          duration: 0.4,
+          delay: prefersReducedMotion ? 0 : WAVE_DELAY + 0.3,
+          ease: EASE,
+        }}
+        className="absolute -translate-x-1/2 -translate-y-1/2"
+        style={{
+          left: `${(OLOMOUC.x / 760) * 100}%`,
+          top: `${(OLOMOUC.y / 440) * 100}%`,
+        }}
+        aria-hidden="true"
+      >
+        <span
+          ref={olomoucMarkerRef}
+          className="block h-2.5 w-2.5 rounded-full bg-brand/70 shadow-[0_0_8px_3px_rgba(0,167,231,0.25)]"
+        />
+        <span
+          ref={olomoucLabelRef}
+          className="absolute -right-[0.5em] bottom-full mb-[0.1em] whitespace-nowrap px-[0.4em] py-[0.15em] font-label-md text-[length:2.3cqw] uppercase tracking-wider text-slate"
+        >
+          Pobočka · Olomouc
+        </span>
+      </motion.div>
+
+      {/* Krnov — branch (visibly present, same style as Olomouc) */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: inView ? 1 : 0 }}
@@ -460,7 +490,7 @@ function CoverageMap() {
         />
         <span
           ref={krnovLabelRef}
-          className="absolute right-full top-[calc(50%+2.5px)] mr-2 -translate-y-1/2 whitespace-nowrap px-1.5 py-0.5 font-label-md text-[11px] uppercase tracking-wider text-slate"
+          className="absolute right-full top-[calc(50%+0.2em)] mr-[0.6em] -translate-y-1/2 whitespace-nowrap px-[0.4em] py-[0.15em] font-label-md text-[length:2.3cqw] uppercase tracking-wider text-slate"
         >
           Pobočka · Krnov
         </span>
